@@ -29,6 +29,7 @@ def draw_boxes(image_dir, output_dir, anns):
             imageid2annboxes[ann['image_id']].append(this_entry)
 
     # Now work through image IDs (imageid2filename.keys()) and create images.
+    done = -1
     for done, imageid in enumerate(imageid2filename):
         filepath = os.path.join(image_dir, imageid2filename[imageid])
         image = Image.open(filepath).convert("RGB")
